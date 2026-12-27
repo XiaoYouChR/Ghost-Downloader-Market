@@ -4,6 +4,8 @@
 
 <div align="center">
 
+<img src=".github/assets/logo.png" width="128" alt="Ghost Downloader Market" />
+
 <h1>Ghost Downloader Market</h1>
 
 ### Community Feature Pack Market for Ghost Downloader Desktop
