@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-27T12:43:44Z",
+  "packs": [
+    {
+      "id": "fnos_pack",
+      "name": "飞牛 NAS 互联",
+      "author": "SaKuraSamui",
+      "summary": "适用于 Docker NAS 与飞牛 fnOS 的下载器及桌面端多机互联功能包",
+      "version": "4.7.1.1",
+      "gdMinVersion": "4.6.0",
+      "dependencies": [],
+      "tags": [
+        "NAS",
+        "Docker",
+        "fnOS"
+      ],
+      "repo": "SaKuraSamui/Ghost-Downloader-for-NAS",
+      "branch": "main",
+      "readmePath": "README.md",
+      "iconUrl": "https://raw.githubusercontent.com/SaKuraSamui/Ghost-Downloader-for-NAS/main/fpk/ICON_256.PNG",
+      "downloadUrl": "https://github.com/SaKuraSamui/Ghost-Downloader-for-NAS/releases/download/v4.7.1.1/fnos_pack.zip",
+      "sha256": "c7f0bafc93c1d86ab5be9ff1531912edcc464ec6550722daa2ebf72f903f9d8c",
+      "size": 82557,
+      "changelog": "### New Features 🎉\n\n* Added a built-in update engine for both the desktop feature pack and NAS servers, supporting startup update checks, in-app update notifications, release notes viewing, self-updates on fnOS, and upgrade instructions for Docker By @SaKuraSamui\n* Added bottom-right warning notifications in the desktop client when remembered NAS servers fail to auto-connect, with quick Retry and Settings actions By @SaKuraSamui\n* Added multi-architecture offline Docker image archives (`linux/amd64` and `linux/arm64`) and `docker-compose.yml` to GitHub Releases alongside online GHCR pulling By @SaKuraSamui\n\n### Improvements 🔧\n\n* Polished interface display, copy, and server list interaction details across the desktop feature pack and web interface By @SaKuraSamui\n* Improved automatic link parsing responsiveness when entering or pasting URLs By @SaKuraSamui\n\n### Bug Fixes 🐛\n\n* Fixed remembered NAS servers being lost and failing to auto-connect after restarting Ghost Downloader 3 By @SaKuraSamui\n* Fixed link parsing failures not displaying detailed error messages and failed NAS links not retrying properly By @SaKuraSamui\n* Fixed asynchronous NAS notifications appearing above open dialogs By @SaKuraSamui\n\n---\n\n### 新功能 🎉\n\n* 新增内置更新引擎，同时覆盖桌面端功能包与 NAS 服务端，支持启动检查更新、应用内更新提示、更新日志查看、飞牛应用内自更新以及 Docker 升级指引 By @SaKuraSamui\n* 桌面端新增连接失败提醒，当已记忆的 NAS 自动连接失败时在右下角分别弹出警告，并提供立即重试与前往设置入口 By @SaKuraSamui\n* 在 GitHub Releases 中新增多架构 Docker 离线镜像包（`linux/amd64` 与 `linux/arm64`）及 `docker-compose.yml`，支持在线拉取与离线导入两种安装方式 By @SaKuraSamui\n\n### 改进 🔧\n\n* 优化桌面端功能包与网页端的界面显示、文案与服务器列表交互细节 By @SaKuraSamui\n* 提升输入或粘贴链接时的自动解析响应速度 By @SaKuraSamui\n\n### 问题修复 🐛\n\n* 修复重启 Ghost Downloader 3 后已记忆的 NAS 服务器配置丢失且未自动连接的问题 By @SaKuraSamui\n* 修复链接解析失败时未显示具体错误信息以及失败项重试无效的问题 By @SaKuraSamui\n* 修复异步弹出的 NAS 通知覆盖在新建任务等弹窗上方的问题 By @SaKuraSamui\n\n---\n\n### Downloads\n\n| Platform | Format | Link |\n|---|---|---|\n| 🐳 Docker (Online, All NAS) | Multi-arch (`amd64` / `arm64`) | `ghcr.io/sakurasamui/ghost-downloader-nas:latest` |\n| 🐳 Docker (Offline, x86_64) | .tar.gz | [Download](https://github.com/SaKuraSamui/Ghost-Downloader-for-NAS/releases/download/v4.7.1.1/ghost-downloader-nas-4.7.1.1-linux-amd64.tar.gz) |\n| 🐳 Docker (Offline, ARM64) | .tar.gz | [Download](https://github.com/SaKuraSamui/Ghost-Downloader-for-NAS/releases/download/v4.7.1.1/ghost-downloader-nas-4.7.1.1-linux-arm64.tar.gz) |\n| 🐳 Docker Compose | .yml | [Download](https://github.com/SaKuraSamui/Ghost-Downloader-for-NAS/releases/download/v4.7.1.1/docker-compose.yml) |\n| 🐧 fnOS NAS (Online) | .fpk | [Download](https://github.com/SaKuraSamui/Ghost-Downloader-for-NAS/releases/download/v4.7.1.1/com.xychr.ghostdownloader-4.7.1-online.fpk) |\n| 🐧 fnOS NAS (Offline) | .fpk | [Download](https://github.com/SaKuraSamui/Ghost-Downloader-for-NAS/releases/download/v4.7.1.1/com.xychr.ghostdownloader-4.7.1-offline.fpk) |\n| 🧩 Desktop Feature Pack | .zip | [Download](https://github.com/SaKuraSamui/Ghost-Downloader-for-NAS/releases/download/v4.7.1.1/fnos_pack.zip) |\n\n> [!TIP]\n> **Docker Quick Start (Online Pull / Offline Import)**\n>\n> Online pull (with `docker-compose.yml`):\n> ```bash\n> docker compose up -d\n> ```\n> Offline import (for networks without direct GHCR access):\n> ```bash\n> docker load -i ghost-downloader-nas-4.7.1.1-linux-amd64.tar.gz\n> docker compose up -d\n> ```\n>\n> **One-line install for the Ghost Downloader 3 Desktop Feature Pack** (restart Ghost Downloader 3 after installation):\n>\n> **Windows (PowerShell)**\n> ```powershell\n> irm https://raw.githubusercontent.com/SaKuraSamui/Ghost-Downloader-for-NAS/main/scripts/install_fnos_pack.ps1 | iex\n> ```\n> **macOS / Linux**\n> ```bash\n> curl -fsSL https://raw.githubusercontent.com/SaKuraSamui/Ghost-Downloader-for-NAS/main/scripts/install_fnos_pack.sh | bash\n> ```\n\n---\n\n**Full Changelog**: https://github.com/SaKuraSamui/Ghost-Downloader-for-NAS/compare/v4.7.1...v4.7.1.1"
+    },
+    {
+      "id": "multi_wan_pack",
+      "name": "Multi-WAN 多网卡聚合",
+      "author": "SaKuraSamui",
+      "summary": "多网卡与路由器多拨带宽叠加与智能动态调度功能包",
+      "version": "0.1.1",
+      "gdMinVersion": "4.6.0",
+      "dependencies": [
+        "http_pack"
+      ],
+      "tags": [
+        "网络",
+        "多拨"
+      ],
+      "repo": "SaKuraSamui/Ghost-Downloader-MultiWAN",
+      "branch": "main",
+      "readmePath": "README.md",
+      "iconUrl": "",
+      "downloadUrl": "https://github.com/SaKuraSamui/Ghost-Downloader-MultiWAN/releases/download/v0.1.1/multi_wan_pack-0.1.1.zip",
+      "sha256": "ac704ee16579cca18e668bbdef8b0cab5a1f0745dca415c9af8e779ca90d8ea2",
+      "size": 56218,
+      "changelog": "### Improvements 🔧\n\n* Improved reliability of applying the selected network route from the New Task dialog when switching or closing the dialog By @SaKuraSamui\n* Added clearer runtime routing logs to make troubleshooting multi-WAN connections easier By @SaKuraSamui\n* Improved clean shutdown when closing Ghost Downloader while active connections are open By @SaKuraSamui\n\n### Bug Fixes 🐛\n\n* Fixed compatibility with newer Ghost Downloader 3 (`v4.7.1+`) browser emulation profiles so downloads no longer fail on startup By @SaKuraSamui\n* Fixed Bilibili video downloads failing to start when multi-WAN routing is enabled, supporting direct multi-WAN routing for Bilibili MCDN streams and automatic fallback to the system proxy when direct DNS resolution or connection fails By @SaKuraSamui\n\n---\n\n### 改进 🔧\n\n* 提升在新建任务窗口中切换或关闭对话框时传递所选网络线路的可靠性 By @SaKuraSamui\n* 优化多线连接运行时的路由日志输出，方便排查多线网络问题 By @SaKuraSamui\n* 优化在仍有活跃连接时关闭 Ghost Downloader 的退出清理体验 By @SaKuraSamui\n\n### 问题修复 🐛\n\n* 修复与新版 Ghost Downloader 3 (`v4.7.1+`) 浏览器模拟配置的兼容性问题，解决下载任务启动即失败的问题 By @SaKuraSamui\n* 修复开启多线分流时哔哩哔哩视频下载无法启动的问题，支持哔哩哔哩 MCDN 流的多线直连分流，并在直连域名解析或连接失败时自动回退到系统代理 By @SaKuraSamui\n\n---\n\n### Downloads\n\n| Platform | Format | Link |\n|---|---|---|\n| 🧩 Ghost Downloader 3 Feature Pack (`v4.6.0+`) | .zip | [Download](https://github.com/SaKuraSamui/Ghost-Downloader-MultiWAN/releases/download/v0.1.1/multi_wan_pack-0.1.1.zip) |\n\n> [!TIP]\n> **Quick Install (Windows PowerShell)** (restart Ghost Downloader 3 after installation):\n> ```powershell\n> irm https://raw.githubusercontent.com/SaKuraSamui/Ghost-Downloader-MultiWAN/main/scripts/install_multi_wan_pack.ps1 | iex\n> ```\n>\n> **Quick Install (macOS / Linux)**:\n> ```bash\n> curl -fsSL https://raw.githubusercontent.com/SaKuraSamui/Ghost-Downloader-MultiWAN/main/scripts/install_multi_wan_pack.sh | bash\n> ```\n\n---\n\n**Full Changelog**: https://github.com/SaKuraSamui/Ghost-Downloader-MultiWAN/compare/v0.1.0...v0.1.1"
+    },
+    {
+      "id": "vsync_scroll_pack",
+      "name": "VSync 丝滑滚动",
+      "author": "SaKuraSamui",
+      "summary": "面向 Ghost Downloader 3 的高刷垂直同步与丝滑界面引擎",
+      "version": "2.9.0",
+      "gdMinVersion": "4.6.0",
+      "dependencies": [],
+      "tags": [
+        "界面",
+        "渲染"
+      ],
+      "repo": "SaKuraSamui/Smoothie-Ghost-Downloader",
+      "branch": "main",
+      "readmePath": "README.md",
+      "iconUrl": "https://raw.githubusercontent.com/SaKuraSamui/Smoothie-Ghost-Downloader/main/docs/images/logo.png",
+      "downloadUrl": "https://github.com/SaKuraSamui/Smoothie-Ghost-Downloader/releases/download/v2.9.0/vsync_scroll_pack-2.9.0.zip",
+      "sha256": "de54577e55bdb15f1feaacc73da4a739b33347cba7aa8732a68e1c042b431bb1",
+      "size": 29336,
+      "changelog": "> [!NOTE]\n> Requires Ghost Downloader 3 v4.6.0 or later. Extract `vsync_scroll_pack-2.9.0.zip` into Ghost Downloader's `features/vsync_scroll_pack` folder and restart to take effect.\n\n### New Features 🎉\n* Added full-refresh-rate vertical sync scrolling for the task list, settings pages, and sidebar navigation lists, adapting automatically to displays from 60 Hz to 240 Hz By @SaKuraSamui\n* Added smooth full-refresh-rate page transition animations when switching sidebar views By @SaKuraSamui\n* Added automatic refresh-rate switching when dragging the Ghost Downloader window across monitors with different refresh rates By @SaKuraSamui\n* Added predictive look-ahead preparation in the active scroll direction to eliminate mid-scroll stutters on large task lists By @SaKuraSamui\n\n### Improvements 🔧\n* Dramatically improved scrolling and scrollbar dragging smoothness on large task lists (up to 160 FPS across 10,000 tasks with minimal memory overhead that clears automatically when idle) By @SaKuraSamui\n* Improved frame pacing stability under heavy loads while protecting hybrid-GPU, VRR, and remote desktop setups from excessive CPU usage By @SaKuraSamui\n* Improved layout calibration so scrolling matches the native task card appearance pixel-for-pixel across custom fonts, fractional Windows scaling (such as 125% and 175%), and both Fluent and MD3 themes By @SaKuraSamui\n* Kept page transition memory usage at zero when idle while preserving window corner rounding during transitions By @SaKuraSamui\n\n### Bug Fixes 🐛\n* Fixed visible step-jumping and subtle text or icon position shifts during scrolling on high-DPI displays By @SaKuraSamui\n* Fixed missing status text, blank file icons, and thin seam lines appearing while scrolling through task lists and settings pages By @SaKuraSamui\n* Fixed the settings sidebar failing to highlight the active section in real time while scrolling By @SaKuraSamui\n* Fixed potential crashes when closing the window mid-scroll or resizing during a page transition By @SaKuraSamui\n\n---\n\n> [!NOTE]\n> 需要 Ghost Downloader 3 v4.6.0 及以上版本。将 `vsync_scroll_pack-2.9.0.zip` 解压至功能包目录 `features/vsync_scroll_pack` 后重启客户端即可生效。\n\n### 新功能 🎉\n* 新增任务列表、设置页面与侧栏分组导航列表的高刷垂直同步滚动，自动适配 60 Hz 至 240 Hz 显示器 By @SaKuraSamui\n* 新增侧栏整页切换的高刷丝滑过渡动画 By @SaKuraSamui\n* 支持窗口在多台不同刷新率显示器之间拖动时实时同步刷新率 By @SaKuraSamui\n* 新增按滚动方向提前预准备下一区域的能力，减少长列表快速滑动时的偶发掉帧 By @SaKuraSamui\n\n### 改进 🔧\n* 大幅提升万级任务列表的滚轮滑动与滚动条拖动流畅度，满刷稳定运行且停滚后自动释放缓存内存 By @SaKuraSamui\n* 优化高负载下的帧率平滑表现，并在双显卡、可变刷新率与远程桌面环境下避免空转占用 CPU By @SaKuraSamui\n* 优化卡片布局自动校准，在自定义字体、125% / 175% 等分数缩放以及 Fluent / MD3 主题下与原生界面保持一致 By @SaKuraSamui\n* 页面切换动画结束后立即释放临时占用，待机零常驻内存，并完整保留窗口顶角圆角 By @SaKuraSamui\n\n### 问题修复 🐛\n* 修复高分屏分数缩放下慢速滚动出现阶梯跳跃以及文字、图标轻微偏移的问题 By @SaKuraSamui\n* 修复滚动过程中偶发状态文案缺失、文件图标空白与轻微接缝的问题 By @SaKuraSamui\n* 修复滚动设置页时左侧分组导航栏无法实时联动高亮的问题 By @SaKuraSamui\n* 修复滚动或切页过程中关闭、缩放窗口可能导致的异常退出问题 By @SaKuraSamui\n\n---\n\n### Downloads\n\n| Platform | Format | Link |\n|---|---|---|\n| 🪟 Windows | Feature Pack (.zip) | [Download](https://github.com/SaKuraSamui/Smoothie-Ghost-Downloader/releases/download/v2.9.0/vsync_scroll_pack-2.9.0.zip) |\n| 🍎 macOS | Feature Pack (.zip) | [Download](https://github.com/SaKuraSamui/Smoothie-Ghost-Downloader/releases/download/v2.9.0/vsync_scroll_pack-2.9.0.zip) |\n| 🐧 Linux | Feature Pack (.zip) | [Download](https://github.com/SaKuraSamui/Smoothie-Ghost-Downloader/releases/download/v2.9.0/vsync_scroll_pack-2.9.0.zip) |\n\n---\n\n**Full Changelog**: https://github.com/SaKuraSamui/Smoothie-Ghost-Downloader/commits/v2.9.0"
+    }
+  ]
+}

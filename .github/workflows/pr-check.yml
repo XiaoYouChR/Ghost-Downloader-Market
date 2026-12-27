@@ -1,0 +1,84 @@
+name: PR Check
+
+on:
+  pull_request:
+    paths:
+      - "packs/**"
+      - "scripts/**"
+      - "tests/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run validator unit tests
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest tests/test_validate_pack.py
+
+      - name: Validate changed pack entries
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BASE_REF="origin/${GITHUB_BASE_REF}"
+          mapfile -t CHANGED_PACKS < <(git diff --name-only --diff-filter=AM "${BASE_REF}...HEAD" -- 'packs/*.toml')
+          if [ "${#CHANGED_PACKS[@]}" -eq 0 ]; then
+            mapfile -t CHANGED_PACKS < <(find packs -maxdepth 1 -name '*.toml' | sort)
+          fi
+
+          if [ "${#CHANGED_PACKS[@]}" -eq 0 ]; then
+            echo "has_preview=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          python scripts/build_index.py --check "${CHANGED_PACKS[@]}" --markdown-preview > preview.md
+          cat preview.md
+          echo "has_preview=true" >> "$GITHUB_OUTPUT"
+
+      - name: Comment PR preview
+        if: steps.check.outputs.has_preview == 'true'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const marker = "<!-- ghost-market-preview -->";
+            const body = `${marker}\n${fs.readFileSync("preview.md", "utf8")}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+            });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body,
+              });
+            }

@@ -1,0 +1,9 @@
+repo = "SaKuraSamui/Ghost-Downloader-for-NAS"
+branch = "main"
+readme = "README.md"
+assetPattern = "fnos_pack.zip"
+icon = "fpk/ICON_256.PNG"
+
+name = "飞牛 NAS 互联"
+summary = "适用于 Docker NAS 与飞牛 fnOS 的下载器及桌面端多机互联功能包"
+tags = ["NAS", "Docker", "fnOS"]

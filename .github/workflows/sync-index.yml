@@ -1,0 +1,58 @@
+name: Sync Market Index
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "packs/**"
+      - "scripts/**"
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-index
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Build market index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build_index.py --write
+
+      - name: Commit and push index updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.json README.md README_zh.md
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync market index [skip ci]"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Push to CNB
+        continue-on-error: true
+        env:
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+        run: |
+          if [ -z "$CNB_TOKEN" ]; then echo "No CNB_TOKEN, skipping"; exit 0; fi
+          REMOTE="https://cnb:${CNB_TOKEN}@cnb.cool/XiaoYouChR/Ghost-Downloader-Market"
+          git push "$REMOTE" main 2>&1 | sed "s/${CNB_TOKEN}/****/g" || true

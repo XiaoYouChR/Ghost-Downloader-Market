@@ -1,0 +1,9 @@
+repo = "SaKuraSamui/Smoothie-Ghost-Downloader"
+branch = "main"
+readme = "README.md"
+assetPattern = "vsync_scroll_pack-*.zip"
+icon = "docs/images/logo.png"
+
+name = "VSync 丝滑滚动"
+summary = "面向 Ghost Downloader 3 的高刷垂直同步与丝滑界面引擎"
+tags = ["界面", "渲染"]
