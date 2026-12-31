@@ -1,0 +1,9 @@
+repo = "Saknutella/Ghost-Downloader-ef2-Plugin"
+branch = "main"
+readme = "README.md"
+assetPattern = "ef2_pack-*.zip"
+icon = "assets/icon.png"
+
+name = "IDM EF2 Import/Export"
+summary = "导入与导出 IDM (.ef2) 批量下载文件及 ef2:// 协议链接，保留 Cookie、Referer、UA 等请求头"
+tags = ["IDM", "EF2", "批量下载"]
