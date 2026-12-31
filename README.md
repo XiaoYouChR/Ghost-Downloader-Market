@@ -34,6 +34,7 @@
 | [Smoothie Ghost Downloader](https://github.com/SaKuraSamui/Smoothie-Ghost-Downloader) (`vsync_scroll_pack`) | [@SaKuraSamui](https://github.com/SaKuraSamui) | `v3.0.0` | 60-240 Hz 高刷自适应与渲染优化，让界面滚动与交互更丝滑 |
 | [Ghost Downloader for NAS](https://github.com/SaKuraSamui/Ghost-Downloader-for-NAS) (`fnos_pack`) | [@SaKuraSamui](https://github.com/SaKuraSamui) | `v4.7.3` | 连接群晖、威联通、飞牛等 Docker NAS，远程推送任务与在线播放 |
 | [Ghost Downloader Multi-WAN](https://github.com/SaKuraSamui/Ghost-Downloader-MultiWAN) (`multi_wan_pack`) | [@SaKuraSamui](https://github.com/SaKuraSamui) | `v0.1.2` | 多网卡与路由器多拨带宽叠加，智能调度跑满多条宽带 |
+| [IDM EF2 Import/Export](https://github.com/Saknutella/Ghost-Downloader-ef2-Plugin) (`ef2_pack`) | [@Saknutella](https://github.com/Saknutella) | `v1.0.0` | 导入与导出 IDM (.ef2) 批量下载文件及 ef2:// 协议链接，保留 Cookie、Referer、UA 等请求头 |
 <!-- PACKS-TABLE-END -->
 
 ## Usage
