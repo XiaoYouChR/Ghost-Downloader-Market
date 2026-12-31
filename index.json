@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T12:27:00Z",
+  "generatedAt": "2026-12-31T23:14:10Z",
   "packs": [
     {
       "id": "vsync_scroll_pack",
@@ -79,7 +79,7 @@
       "name": "IDM EF2 Import/Export",
       "author": "Saknutella",
       "summary": "导入与导出 IDM (.ef2) 批量下载文件及 ef2:// 协议链接，保留 Cookie、Referer、UA 等请求头",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "gdMinVersion": "4.7.0",
       "dependencies": [
         "http_pack"
@@ -93,12 +93,12 @@
       "branch": "main",
       "readmePath": "README.md",
       "iconUrl": "https://raw.githubusercontent.com/Saknutella/Ghost-Downloader-ef2-Plugin/main/assets/icon.png",
-      "downloadUrl": "https://github.com/Saknutella/Ghost-Downloader-ef2-Plugin/releases/download/v1.0.0/ef2_pack-1.0.0.zip",
-      "sha256": "8cf25a8c518105df441c74a7b85ba6afd625eff832e255bccfc19809027738ba",
-      "size": 50152,
+      "downloadUrl": "https://github.com/Saknutella/Ghost-Downloader-ef2-Plugin/releases/download/v1.0.1/ef2_pack-1.0.1.zip",
+      "sha256": "38d057dfee3f8e11efb98be57c3a67945efb3b3aff1addff92845dd5fbf6814d",
+      "size": 51906,
       "stars": 0,
       "isFeatured": false,
-      "changelog": "**Full Changelog**: https://github.com/Saknutella/Ghost-Downloader-ef2-Plugin/commits/v1.0.0"
+      "changelog": "**Full Changelog**: https://github.com/Saknutella/Ghost-Downloader-ef2-Plugin/compare/v1.0.0...v1.0.1"
     }
   ]
 }
