@@ -1,0 +1,8 @@
+repo = "speedw/Ghost-Downloader-LocalSend-Pack"
+branch = "main"
+readme = "README.md"
+assetPattern = "localsend_pack-*.zip"
+
+name = "LocalSend 局域网快传"
+summary = "在 Ghost Downloader 内发现局域网 LocalSend 设备并互传文件，支持 1.19+ HTTPS/mTLS 证书校验"
+tags = ["局域网", "LocalSend", "文件传输"]
